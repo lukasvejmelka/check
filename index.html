@@ -105,6 +105,12 @@
             flex: 1 !important;
         }
 
+        body.is-fullscreen #math-content {
+            overflow-x: visible !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
         body.is-fullscreen #fullscreen-statement {
             text-align: left !important;
             font-size: 2.5rem;
@@ -492,10 +498,10 @@
                 renderFullscreen(probNum, problem);
                 if (window.MathJax && window.MathJax.typesetPromise) {
                     window.MathJax.typesetPromise([mathContent]).then(() => {
-                        mathContent.scrollLeft = mathContent.scrollWidth;
+                        mathContent.scrollLeft = 0;
                     }).catch((err) => console.log(err));
                 } else {
-                    mathContent.scrollLeft = mathContent.scrollWidth;
+                    mathContent.scrollLeft = 0;
                 }
                 return;
             }
