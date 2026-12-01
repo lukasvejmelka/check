@@ -52,7 +52,7 @@ window.registerDataset({
                 { id: 41, type: "expressions", statement: "(x^{-2})^{-1}", answer: "x^2", steps: "(x^{-2})^{-1} = \\bbox[#fde047, 3px]{\\underline{\\underline{x^2}}}" },
                 { id: 42, type: "expressions", statement: "(a^{-3})^{-2}", answer: "a^6", steps: "(a^{-3})^{-2} = \\bbox[#fde047, 3px]{\\underline{\\underline{a^6}}}" },
                 { id: 43, type: "expressions", statement: "(2^{-3})^{-1}", answer: "8", steps: "(2^{-3})^{-1} = 2^3 = \\bbox[#fde047, 3px]{\\underline{\\underline{8}}}" },
-                { id: 44, type: "expressions", statement: "(10^{-2})^{-3}", answer: "1000000", steps: "(10^{-2})^{-3} = 10^6 = \\bbox[#fde047, 3px]{\\underline{\\underline{1\,000\,000}}}" },
+                { id: 44, type: "expressions", statement: "(10^{-2})^{-3}", answer: "1000000", steps: "(10^{-2})^{-3} = 10^6 = \\bbox[#fde047, 3px]{\\underline{\\underline{1000000}}}" },
                 { id: 45, type: "expressions", statement: "((-2)^{-4})^{-1}", answer: "16", steps: "((-2)^{-4})^{-1} = (-2)^{(-4)\\cdot(-1)} = (-2)^4 = \\bbox[#fde047, 3px]{\\underline{\\underline{16}}}" },
                 { id: 46, type: "expressions", statement: "(x^3y^{-2})^{-1}", answer: "\\frac{y^2}{x^3}", steps: "(x^3y^{-2})^{-1} = \\frac{1}{x^3y^{-2}} = \\bbox[#fde047, 3px]{\\underline{\\underline{\\frac{y^2}{x^3}}}}" },
                 { id: 47, type: "expressions", statement: "(a^{-2}b^3)^{-1}", answer: "\\frac{a^2}{b^3}", steps: "(a^{-2}b^3)^{-1} = \\frac{1}{a^{-2}b^3} = \\bbox[#fde047, 3px]{\\underline{\\underline{\\frac{a^2}{b^3}}}}" },
