@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Telčský silák – Výsledky měření | GOB a SOŠ Telč</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-soft: #fffbeb;
+      --male: #2563eb;
+      --female: #dc2626;
+      --all: #475569;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-hero: 0 12px 28px -6px rgba(30, 58, 138, 0.18);
+      --force-gradient: linear-gradient(90deg, #22c55e 0%, #eab308 55%, #ef4444 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 32px;
+    }
+
+    /* HORNÍ HLAVIČKA ŠKOLY */
+    .top-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
+      color: #ffffff;
+      padding: 16px 16px 26px 16px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .top-banner-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .school-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .school-logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .school-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .school-brand-text h1 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .school-brand-text span {
+      display: block;
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .school-web-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .school-web-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .welcome-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* HLAVNÍ OBSAH */
+    .container {
+      max-width: 760px;
+      margin: -14px auto 0 auto;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* VYHLEDÁVAČ ID (PRO PŘÍPAD OTEVŘENÍ BEZ PARAMETRU V URL) */
+    .lookup-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1.5px solid #bfdbfe;
+    }
+
+    .lookup-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .lookup-input {
+      flex: 1;
+      height: 46px;
+      border-radius: 11px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      padding: 0 14px;
+      font-size: 18px;
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .lookup-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-primary {
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 11px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-ghost {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* HERO KARTA S VÝSLEDKEM ÚČASTNÍKA */
+    .hero-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f8fafc 55%, #eff6ff 100%);
+      border: 2px solid #93c5fd;
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .id-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-score-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 15px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .hero-force {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-force small {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-left: 3px;
+    }
+
+    .hero-kg {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-rank-box {
+      text-align: right;
+      background: var(--accent-soft);
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 9px 13px;
+    }
+
+    .hero-rank-box small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #92400e;
+    }
+
+    .hero-rank-box strong {
+      font-size: 21px;
+      font-weight: 900;
+      color: #78350f;
+      line-height: 1.15;
+    }
+
+    .slogan-banner {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* POŘADÍ V JEDNOTLIVÝCH KATEGORIÍCH */
+    .ranks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .rank-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .rank-tile-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .rank-tile-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rank-tile-pos {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-tile-perc {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .rank-tile-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* VIZUÁLNÍ SROVNÁVACÍ OSY (MIN - MAX) */
+    .axes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .axis-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .axis-head span:last-child {
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .axis-track-wrap {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .axis-bg-rail {
+      position: absolute;
+      inset: 5px 0;
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+
+    .axis-track {
+      position: relative;
+      height: 8px;
+      background: var(--force-gradient);
+      border-radius: 999px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+
+    .axis-dot {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .axis-minmax {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .perc-explain {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* GRAF ZÁZNAMU STISKU */
+    .curve-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .curve-stat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .curve-stat small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .curve-stat strong {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      height: 210px;
+      position: relative;
+    }
+
+    .chart-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* HISTOGRAMY */
+    .hist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hist-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .hist-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hist-canvas-wrap {
+      width: 100%;
+      height: 118px;
+      position: relative;
+    }
+
+    .hist-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hist-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      margin-right: 4px;
+    }
+
+    /* SOUHRNNÁ STATISTIKA CELÉ AKCE */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .summary-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .summary-item small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .summary-item strong {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* PATIČKA */
+    .footer-card {
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: none;
+      padding: 20px 16px;
+    }
+
+    .footer-card h3 {
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .footer-card p {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+
+    .btn-school-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 900;
+      padding: 12px 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      transition: transform 0.14s ease;
+    }
+
+    .btn-school-cta:active {
+      transform: scale(0.98);
+    }
+
+    .gdpr-note {
+      margin-top: 12px;
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .state-box h2 {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .state-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 600px) {
+      .ranks-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .hero-force {
+        font-size: 54px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HORNÍ HLAVIČKA -->
+  <header class="top-banner">
+    <div class="top-banner-inner">
+      <div class="school-bar">
+        <div class="school-brand">
+          <div class="school-logo-box">
+            <img src="logo.png" alt="Logo GOB a SOŠ Telč" onerror="this.style.display='none'; document.getElementById('fallbackShield').style.display='block';" />
+            <svg id="fallbackShield" style="display:none;" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="school-brand-text">
+            <h1>Telčský silák</h1>
+            <span>Den otevřených dveří • GOB a SOŠ Telč</span>
+          </div>
+        </div>
+
+        <a href="https://www.gstelc.cz" target="_blank" rel="noopener noreferrer" class="school-web-btn">
+          🌐 www.gstelc.cz
+        </a>
+      </div>
+
+      <div class="welcome-pill">
+        <span>🔬</span>
+        <span>Jsme rádi, že jste se zapojili do našeho fyzikálního experimentu!</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KARTA PRO ZADÁNÍ NEBO ZMĚNU ID KÓDU -->
+    <section class="card lookup-card" id="lookupCard">
+      <div class="card-head" style="margin-bottom:4px;">
+        <span class="card-title">🔑 Vyhledání výsledku podle kódu z certifikátu</span>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted);">
+        Zadejte čtyřmístný kód uvedený uprostřed QR kódu na vašem certifikátu (např. <strong>FBCJ</strong>).
+      </p>
+      <form class="lookup-form" id="lookupForm">
+        <input type="text" id="idInput" class="lookup-input" maxlength="8" placeholder="NAPŘ. FBCJ" autocomplete="off" autocapitalize="characters" />
+        <button type="submit" class="btn-primary">Zobrazit</button>
+      </form>
+    </section>
+
+    <!-- STAV NAČÍTÁNÍ / CHYBA -->
+    <section class="card state-box hidden" id="statusCard">
+      <h2 id="statusTitle">Načítám výsledky...</h2>
+      <p id="statusDesc">Prosím vyčkejte okamžik.</p>
+    </section>
+
+    <!-- HLAVNÍ VÝSLEDKOVÝ PANEL (ZOBRAZÍ SE PO NALEZENÍ ID) -->
+    <div id="resultsDashboard" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+
+      <!-- 1. HERO VÝSLEDEK -->
+      <section class="card hero-card">
+        <div class="hero-top-row">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="id-badge" id="heroIdBadge">ID: ----</span>
+            <button type="button" class="btn-ghost" id="btnSwitchId" title="Zadat jiný kód">Změnit kód</button>
+          </div>
+          <div class="meta-tags">
+            <span class="meta-pill" id="heroCategoryPill">Kategorie</span>
+            <span class="meta-pill" id="heroGenderPill">Pohlaví</span>
+          </div>
+        </div>
+
+        <div class="hero-score-grid">
+          <div>
+            <div class="hero-force"><span id="heroForceVal">0.0</span><small>N</small></div>
+            <div class="hero-kg" id="heroKgVal">Odpovídá zvednutí 0.0 kg</div>
+          </div>
+          <div class="hero-rank-box">
+            <small>Celkové pořadí</small>
+            <strong id="heroOverallRank">1. z 1</strong>
+          </div>
+        </div>
+
+        <div class="slogan-banner" id="heroSlogan">
+          „Jsme rádi, že jste se zapojili do experimentu!“
+        </div>
+      </section>
+
+      <!-- 2. POŘADÍ A PERCENTILY V JEDNOTLIVÝCH KATEGORIÍCH -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">🏆 Tvoje pořadí a percentily</span>
+          <span id="measuredTimeBadge" style="font-size:11.5px; font-weight:700; color:var(--text-soft);"></span>
+        </div>
+
+        <div class="ranks-grid">
+          <div class="rank-tile">
+            <span class="rank-tile-label">Všichni účastníci</span>
+            <div class="rank-tile-main">
+              <span class="rank-tile-pos" id="tileRankAll">—</span>
+              <span class="rank-tile-perc" id="tilePercAll">—</span>
+            </div>
+            <span class="rank-tile-sub" id="tileSubAll">ze všech měření</span>
+          </div>
+
+          <div class="rank-tile">
+            <span class="rank-tile-label" id="tileLabelGender">Stejné pohlaví</span>
+            <div class="rank-tile-main">
+              <span class="rank-tile-pos" id="tileRankGender">—</span>
+              <span class="rank-tile-perc" id="tilePercGender">—</span>
+            </div>
+            <span class="rank-tile-sub" id="tileSubGender">v rámci pohlaví</span>
+          </div>
+
+          <div class="rank-tile">
+            <span class="rank-tile-label" id="tileLabelCat">Věková skupina</span>
+            <div class="rank-tile-main">
+              <span class="rank-tile-pos" id="tileRankCat">—</span>
+              <span class="rank-tile-perc" id="tilePercCat">—</span>
+            </div>
+            <span class="rank-tile-sub" id="tileSubCat">v kategorii</span>
+          </div>
+
+          <div class="rank-tile">
+            <span class="rank-tile-label">Skupina + pohlaví</span>
+            <div class="rank-tile-main">
+              <span class="rank-tile-pos" id="tileRankCatGender">—</span>
+              <span class="rank-tile-perc" id="tilePercCatGender">—</span>
+            </div>
+            <span class="rank-tile-sub" id="tileSubCatGender">přesné srovnání</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. VIZUÁLNÍ SROVNÁVACÍ OSY (MIN - MAX) -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">📏 Kde se nacházíš v rozpětí výkonů</span>
+        </div>
+
+        <div class="axes-list">
+          <div class="axis-block">
+            <div class="axis-head">
+              <span>Všichni účastníci akce</span>
+              <span id="axisAllSummary">—</span>
+            </div>
+            <div class="axis-track-wrap">
+              <div class="axis-bg-rail"></div>
+              <div class="axis-track" id="axisAllTrack" style="width:100%;">
+                <div class="axis-dot" id="axisAllDot" style="left:50%;"></div>
+              </div>
+            </div>
+            <div class="axis-minmax">
+              <span id="axisAllMin">Min: 0 N</span>
+              <span id="axisAllMax">Max: 0 N</span>
+            </div>
+          </div>
+
+          <div class="axis-block">
+            <div class="axis-head">
+              <span id="axisGenderTitle">Pohlaví</span>
+              <span id="axisGenderSummary">—</span>
+            </div>
+            <div class="axis-track-wrap">
+              <div class="axis-bg-rail"></div>
+              <div class="axis-track" id="axisGenderTrack" style="width:100%; margin-left:0%;">
+                <div class="axis-dot" id="axisGenderDot" style="left:50%;"></div>
+              </div>
+            </div>
+            <div class="axis-minmax">
+              <span id="axisGenderMin">Min: 0 N</span>
+              <span id="axisGenderMax">Max: 0 N</span>
+            </div>
+          </div>
+
+          <div class="axis-block">
+            <div class="axis-head">
+              <span id="axisCatTitle">Kategorie</span>
+              <span id="axisCatSummary">—</span>
+            </div>
+            <div class="axis-track-wrap">
+              <div class="axis-bg-rail"></div>
+              <div class="axis-track" id="axisCatTrack" style="width:100%; margin-left:0%;">
+                <div class="axis-dot" id="axisCatDot" style="left:50%;"></div>
+              </div>
+            </div>
+            <div class="axis-minmax">
+              <span id="axisCatMin">Min: 0 N</span>
+              <span id="axisCatMax">Max: 0 N</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="perc-explain">
+          <strong>Co znamená percentil?</strong> Udává, kolik procent soutěžících dosáhlo stejného nebo nižšího stisku než ty. Například <strong>80. percentil</strong> znamená, že máš silnější stisk než 4 z 5 účastníků!
+        </div>
+      </section>
+
+      <!-- 4. GRAF PRŮBĚHU STISKU (POKUD JE ZÁZNAM K DISPOZICI) -->
+      <section class="card" id="curveCard">
+        <div class="card-head">
+          <span class="card-title">📈 Záznam průběhu tvého stisku (Síla vs. Čas)</span>
+          <span id="curveDurationBadge" style="font-size:12px; font-weight:800; color:var(--primary);"></span>
+        </div>
+
+        <div class="curve-stats-row" id="curveStatsRow">
+          <div class="curve-stat">
+            <small>Špičková síla</small>
+            <strong id="curvePeakStat">—</strong>
+          </div>
+          <div class="curve-stat">
+            <small>Průměrný stisk</small>
+            <strong id="curveAvgStat">—</strong>
+          </div>
+          <div class="curve-stat">
+            <small>Čas maxima</small>
+            <strong id="curvePeakTimeStat">—</strong>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="gripCurveCanvas"></canvas>
+        </div>
+      </section>
+
+      <!-- 5. HISTOGRAMY ROZLOŽENÍ VÝKONŮ -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">📊 Rozložení sil všech účastníků (Histogramy)</span>
+          <select id="histCategorySelect" class="btn-ghost" aria-label="Filtrovat histogram podle kategorie">
+            <option value="ALL">Všechny kategorie</option>
+          </select>
+        </div>
+
+        <div class="hist-stack">
+          <div class="hist-box">
+            <div class="hist-box-head" style="color:var(--all);">
+              <span>Všichni účastníci</span>
+              <span id="histCountAll">0 měření</span>
+            </div>
+            <div class="hist-canvas-wrap">
+              <canvas id="histCanvasAll"></canvas>
+            </div>
+          </div>
+
+          <div class="hist-box">
+            <div class="hist-box-head" style="color:var(--male);">
+              <span>Muži</span>
+              <span id="histCountM">0 měření</span>
+            </div>
+            <div class="hist-canvas-wrap">
+              <canvas id="histCanvasM"></canvas>
+            </div>
+          </div>
+
+          <div class="hist-box">
+            <div class="hist-box-head" style="color:var(--female);">
+              <span>Ženy</span>
+              <span id="histCountF">0 měření</span>
+            </div>
+            <div class="hist-canvas-wrap">
+              <canvas id="histCanvasF"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="hist-legend">
+          <span><i class="legend-dot"></i>Svislá linka ukazuje tvůj výsledek</span>
+          <span>Černá křivka = Gaussovo normální rozložení</span>
+        </div>
+      </section>
+
+      <!-- 6. SOUHRNNÉ STATISTIKY EXPERIMENTU -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">🧮 Souhrnné statistiky experimentu</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <small>Počet měření</small>
+            <strong id="statTotalCount">0</strong>
+          </div>
+          <div class="summary-item">
+            <small>Průměrná síla</small>
+            <strong id="statMeanForce">0.0 N</strong>
+          </div>
+          <div class="summary-item">
+            <small>Medián (střed)</small>
+            <strong id="statMedianForce">0.0 N</strong>
+          </div>
+          <div class="summary-item">
+            <small>Rekord akce</small>
+            <strong id="statRecordForce">0.0 N</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PATIČKA S ODKAZEM NA ŠKOLU -->
+    <footer class="card footer-card">
+      <h3>Jsme rádi, že jste se zapojili do experimentu!</h3>
+      <p>
+        Měření proběhlo v laboratoři fyziky pomocí digitálního dynamometru Vernier Go Direct na Dni otevřených dveří Gymnázia Otokara Březiny a Střední odborné školy Telč.
+      </p>
+      <a href="https://www.gstelc.cz" target="_blank" rel="noopener noreferrer" class="btn-school-cta">
+        🎓 Navštívit stránky školy www.gstelc.cz →
+      </a>
+      <div class="gdpr-note">
+        Z důvodu ochrany osobních údajů (GDPR) se výsledky zobrazují výhradně pod anonymním čtyřmístným kódem bez uvedení jmen.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const MOTIVATIONAL_SLOGANS = [
+      "Prostě silák!", "Má sílu lámat kolejnice!", "Nepotřebuje flexu!",
+      "Stisk jako hydraulický lis!", "Tady se ohýbá ocel!", "Ruka z titanu!",
+      "Pozor, ať nerozdrtíš madlo!", "Síla jako medvěd z Vysočiny!",
+      "Železný stisk šampiona!", "Tomuhle podání ruky se říká respekt!",
+      "Čistá energie v každém svalu!", "Tohle čidlo ještě nezažilo!",
+      "Svaly z žuly!", "Rekordman na obzoru!", "Síla, která pohne horou!",
+      "Když stiskne, i pružina prosí o milost!", "Přírodní živel v akci!",
+      "Pevný stisk, pevná vůle!", "Absolutní kontrola a síla!",
+      "Tohle byla pořádná pecka!", "Síla hodná superhrdiny!",
+      "Dynamometr dostal zabrat!", "Skvělý výkon, klobouk dolů!",
+      "Tady trénuje budoucí mistr!", "Energie na rozdávání!",
+      "Nezastavitelná síla stisku!", "Pružiny v čidle se zapotily!",
+      "Výkon, na který můžeš být hrdý!", "Mistři stisku se poznají hned!",
+      "Bravo! Parádní síla!"
+    ];
+
+    // Konfigurace datového zdroje:
+    // 1) Primárně se volá Cloudflare Pages Function `/api/result?set=ID`,
+    //    která vrací pouze anonymizovaná data (bez jmen) a soukromý JSON nikdy nevystaví veřejnosti.
+    // 2) Jako záložní režim (např. při lokálním testování bez Cloudflare) umí načíst lokální `data.json`.
+    const API_ENDPOINT = '/api/result';
+    const FALLBACK_JSON_PATH = './data.json';
+    const HIST_BIN_WIDTH = 50;
+
+    let currentPayload = null;
+    let currentTargetRecord = null;
+    let pulseAlpha = 1;
+
+    function getQueryId() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('set') || params.get('id') || '';
+      return raw.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+    }
+
+    function setQueryIdInUrl(idCode) {
+      const url = new URL(window.location.href);
+      if (idCode) {
+        url.searchParams.set('set', idCode);
+      } else {
+        url.searchParams.delete('set');
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function genderLabel(g) {
+      if (g === 'M') return 'Muž';
+      if (g === 'F') return 'Žena';
+      return 'Neuvedeno';
+    }
+
+    function heroRoleLabel(g) {
+      if (g === 'M') return 'Silák';
+      if (g === 'F') return 'Silačka';
+      return 'Účastník';
+    }
+
+    function hashCode(str) {
+      let h = 2166136261;
+      const s = String(str);
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function showStatus(title, desc) {
+      document.getElementById('resultsDashboard').classList.add('hidden');
+      const card = document.getElementById('statusCard');
+      document.getElementById('statusTitle').textContent = title;
+      document.getElementById('statusDesc').textContent = desc;
+      card.classList.remove('hidden');
+    }
+
+    function hideStatus() {
+      document.getElementById('statusCard').classList.add('hidden');
+    }
+
+    // Zpracuje surový nebo již anonymizovaný datový objekt do jednotné anonymní podoby
+    function buildAnonymousPayloadFromRaw(rawJson, requestedId) {
+      const list = Array.isArray(rawJson) ? rawJson : (Array.isArray(rawJson.records) ? rawJson.records : []);
+      const cleanRecords = list.map(r => ({
+        id: String(r.id || '').trim().toUpperCase(),
+        category: String(r.category || 'Ostatní'),
+        gender: ['M', 'F', 'O'].includes(r.gender) ? r.gender : 'O',
+        force: Number(r.force) || 0,
+        timestamp: r.timestamp || null,
+        // Časovou křivku necháme jen pro hledaný záznam, ostatním stačí maximální síla
+        samples: String(r.id || '').trim().toUpperCase() === requestedId && Array.isArray(r.samples)
+          ? r.samples
+          : []
+      }));
+
+      const target = cleanRecords.find(r => r.id === requestedId) || null;
+      return {
+        target,
+        records: cleanRecords.map(({ id, category, gender, force }) => ({ id, category, gender, force }))
+      };
+    }
+
+    async function fetchResultData(idCode) {
+      // Pokus 1: Bezpečný Cloudflare endpoint /api/result?set=ID
+      try {
+        const res = await fetch(`${API_ENDPOINT}?set=${encodeURIComponent(idCode)}`, {
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.records)) {
+            return data;
+          }
+        } else if (res.status === 404) {
+          const errData = await res.json().catch(() => null);
+          if (errData && errData.notFound) {
+            return { target: null, records: errData.records || [] };
+          }
+        }
+      } catch (_) {
+        // Pokračujeme na záložní lokální JSON
+      }
+
+      // Pokus 2: Lokální anonymizovaný soubor ./data.json
+      const fallbackRes = await fetch(FALLBACK_JSON_PATH, { cache: 'no-store' });
+      if (!fallbackRes.ok) {
+        throw new Error('Nepodařilo se načíst datový soubor s výsledky.');
+      }
+      const rawJson = await fallbackRes.json();
+      return buildAnonymousPayloadFromRaw(rawJson, idCode);
+    }
+
+    function calcPercentile(value, subset) {
+      if (!subset || subset.length === 0) return 0;
+      if (subset.length === 1) return 100;
+      const belowOrEqual = subset.filter(r => r.force <= value).length;
+      return Math.round((belowOrEqual / subset.length) * 100);
+    }
+
+    function calcRank(targetId, targetForce, subset) {
+      if (!subset || subset.length === 0) return { rank: 1, total: 1 };
+      const sorted = [...subset].sort((a, b) => b.force - a.force);
+      let idx = sorted.findIndex(r => r.id === targetId);
+      if (idx === -1) {
+        idx = sorted.filter(r => r.force > targetForce).length;
+      }
+      return { rank: idx + 1, total: sorted.length };
+    }
+
+    function positionSubAxis(trackEl, dotEl, subMin, subMax, value, globalMin, globalMax) {
+      const globalSpan = Math.max(0.1, globalMax - globalMin);
+      if (globalMax === globalMin) {
+        trackEl.style.marginLeft = '0%';
+        trackEl.style.width = '100%';
+        dotEl.style.left = '50%';
+        return;
+      }
+      const startPct = ((subMin - globalMin) / globalSpan) * 100;
+      const widthPct = Math.max(6, ((subMax - subMin) / globalSpan) * 100);
+      const subSpan = Math.max(0.1, subMax - subMin);
+      const dotPct = subMax === subMin ? 50 : ((value - subMin) / subSpan) * 100;
+
+      const clampedStart = Math.max(0, Math.min(94, startPct));
+      trackEl.style.marginLeft = `${clampedStart}%`;
+      trackEl.style.width = `${Math.min(100 - clampedStart, widthPct)}%`;
+      dotEl.style.left = `${Math.min(100, Math.max(0, dotPct))}%`;
+    }
+
+    function renderResults(payload) {
+      const rec = payload.target;
+      const all = payload.records || [];
+      currentPayload = payload;
+      currentTargetRecord = rec;
+
+      hideStatus();
+      document.getElementById('lookupCard').classList.add('hidden');
+      document.getElementById('resultsDashboard').classList.remove('hidden');
+
+      const sameGender = all.filter(r => r.gender === rec.gender);
+      const sameCat = all.filter(r => r.category === rec.category);
+      const sameCatGender = all.filter(r => r.category === rec.category && r.gender === rec.gender);
+
+      const rankAll = calcRank(rec.id, rec.force, all);
+      const rankGender = calcRank(rec.id, rec.force, sameGender);
+      const rankCat = calcRank(rec.id, rec.force, sameCat);
+      const rankCatGender = calcRank(rec.id, rec.force, sameCatGender);
+
+      const percAll = calcPercentile(rec.force, all);
+      const percGender = calcPercentile(rec.force, sameGender);
+      const percCat = calcPercentile(rec.force, sameCat);
+      const percCatGender = calcPercentile(rec.force, sameCatGender);
+
+      // Hero karta
+      document.getElementById('heroIdBadge').textContent = `ID: ${rec.id}`;
+      document.getElementById('heroCategoryPill').textContent = rec.category;
+      document.getElementById('heroGenderPill').textContent = `${heroRoleLabel(rec.gender)} (${genderLabel(rec.gender)})`;
+      document.getElementById('heroForceVal').textContent = rec.force.toFixed(1);
+      document.getElementById('heroKgVal').textContent = `Odpovídá zvednutí ${(rec.force / 9.80665).toFixed(1)} kg`;
+      document.getElementById('heroOverallRank').textContent = `${rankAll.rank}. z ${rankAll.total}`;
+
+      const sloganIdx = (hashCode(rec.id) + Math.floor(rec.force)) % MOTIVATIONAL_SLOGANS.length;
+      const sloganText = MOTIVATIONAL_SLOGANS[sloganIdx];
+      document.getElementById('heroSlogan').textContent =
+        `„${sloganText}“ — Jsme rádi, že jste se zapojili do experimentu!`;
+
+      // Čas měření
+      if (rec.timestamp) {
+        const dt = new Date(rec.timestamp);
+        if (!Number.isNaN(dt.getTime())) {
+          document.getElementById('measuredTimeBadge').textContent =
+            dt.toLocaleString('cs-CZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+      } else {
+        document.getElementById('measuredTimeBadge').textContent = '';
+      }
+
+      // Dlaždice pořadí a percentilů
+      document.getElementById('tileRankAll').textContent = `${rankAll.rank}. / ${rankAll.total}`;
+      document.getElementById('tilePercAll').textContent = `${percAll}. %`;
+      document.getElementById('tileSubAll').textContent = `lepší než ${percAll} % všech`;
+
+      document.getElementById('tileLabelGender').textContent = `Pohlaví (${genderLabel(rec.gender)})`;
+      document.getElementById('tileRankGender').textContent = `${rankGender.rank}. / ${rankGender.total}`;
+      document.getElementById('tilePercGender').textContent = `${percGender}. %`;
+      document.getElementById('tileSubGender').textContent = `v kategorii ${genderLabel(rec.gender).toLowerCase()}`;
+
+      document.getElementById('tileLabelCat').textContent = rec.category;
+      document.getElementById('tileRankCat').textContent = `${rankCat.rank}. / ${rankCat.total}`;
+      document.getElementById('tilePercCat').textContent = `${percCat}. %`;
+      document.getElementById('tileSubCat').textContent = `v této věkové skupině`;
+
+      document.getElementById('tileRankCatGender').textContent = `${rankCatGender.rank}. / ${rankCatGender.total}`;
+      document.getElementById('tilePercCatGender').textContent = `${percCatGender}. %`;
+      document.getElementById('tileSubCatGender').textContent = `${rec.category} • ${genderLabel(rec.gender)}`;
+
+      // Srovnávací osy Min - Max
+      const allForces = all.map(r => r.force);
+      const allMin = allForces.length ? Math.min(...allForces) : rec.force;
+      const allMax = allForces.length ? Math.max(...allForces) : rec.force;
+
+      const genderForces = sameGender.map(r => r.force);
+      const genderMin = genderForces.length ? Math.min(...genderForces) : rec.force;
+      const genderMax = genderForces.length ? Math.max(...genderForces) : rec.force;
+
+      const catForces = sameCat.map(r => r.force);
+      const catMin = catForces.length ? Math.min(...catForces) : rec.force;
+      const catMax = catForces.length ? Math.max(...catForces) : rec.force;
+
+      const globalSpan = Math.max(0.1, allMax - allMin);
+      const allDotPct = allMax === allMin ? 50 : ((rec.force - allMin) / globalSpan) * 100;
+
+      document.getElementById('axisAllMin').textContent = `Min: ${allMin.toFixed(1)} N`;
+      document.getElementById('axisAllMax').textContent = `Max: ${allMax.toFixed(1)} N`;
+      document.getElementById('axisAllSummary').textContent = `${percAll}. percentil (${all.length} účastníků)`;
+      document.getElementById('axisAllDot').style.left = `${Math.min(100, Math.max(0, allDotPct))}%`;
+
+      document.getElementById('axisGenderTitle').textContent = `Pohlaví: ${genderLabel(rec.gender)}`;
+      document.getElementById('axisGenderMin').textContent = `Min: ${genderMin.toFixed(1)} N`;
+      document.getElementById('axisGenderMax').textContent = `Max: ${genderMax.toFixed(1)} N`;
+      document.getElementById('axisGenderSummary').textContent = `${percGender}. percentil (${sameGender.length})`;
+      positionSubAxis(
+        document.getElementById('axisGenderTrack'),
+        document.getElementById('axisGenderDot'),
+        genderMin, genderMax, rec.force, allMin, allMax
+      );
+
+      document.getElementById('axisCatTitle').textContent = `Kategorie: ${rec.category}`;
+      document.getElementById('axisCatMin').textContent = `Min: ${catMin.toFixed(1)} N`;
+      document.getElementById('axisCatMax').textContent = `Max: ${catMax.toFixed(1)} N`;
+      document.getElementById('axisCatSummary').textContent = `${percCat}. percentil (${sameCat.length})`;
+      positionSubAxis(
+        document.getElementById('axisCatTrack'),
+        document.getElementById('axisCatDot'),
+        catMin, catMax, rec.force, allMin, allMax
+      );
+
+      // Graf záznamu průběhu stisku
+      const samples = Array.isArray(rec.samples) ? rec.samples : [];
+      const curveCard = document.getElementById('curveCard');
+      if (samples.length >= 2) {
+        curveCard.classList.remove('hidden');
+        const duration = Math.max(0.5, samples[samples.length - 1].t);
+        const avgForce = samples.reduce((sum, s) => sum + s.f, 0) / samples.length;
+        let peakPt = samples[0];
+        for (const pt of samples) {
+          if (pt.f > peakPt.f) peakPt = pt;
+        }
+
+        document.getElementById('curveDurationBadge').textContent = `Délka: ${duration.toFixed(1)} s`;
+        document.getElementById('curvePeakStat').textContent = `${rec.force.toFixed(1)} N`;
+        document.getElementById('curveAvgStat').textContent = `${avgForce.toFixed(1)} N`;
+        document.getElementById('curvePeakTimeStat').textContent = `v ${peakPt.t.toFixed(1)} s`;
+
+        requestAnimationFrame(() => drawGripCurve('gripCurveCanvas', samples, rec.force, duration));
+      } else {
+        curveCard.classList.add('hidden');
+      }
+
+      // Naplnění filtru kategorií u histogramů
+      const catSelect = document.getElementById('histCategorySelect');
+      const uniqueCats = [...new Set(all.map(r => r.category))];
+      catSelect.innerHTML = `<option value="ALL">Všechny kategorie (${all.length})</option>`;
+      for (const c of uniqueCats) {
+        const cnt = all.filter(r => r.category === c).length;
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = `${c} (${cnt})`;
+        catSelect.appendChild(opt);
+      }
+
+      // Souhrnné statistiky
+      const sortedForces = [...allForces].sort((a, b) => a - b);
+      const mean = sortedForces.length ? sortedForces.reduce((s, v) => s + v, 0) / sortedForces.length : 0;
+      const mid = Math.floor(sortedForces.length / 2);
+      const median = sortedForces.length === 0
+        ? 0
+        : (sortedForces.length % 2 !== 0 ? sortedForces[mid] : (sortedForces[mid - 1] + sortedForces[mid]) / 2);
+
+      document.getElementById('statTotalCount').textContent = String(all.length);
+      document.getElementById('statMeanForce').textContent = `${mean.toFixed(1)} N`;
+      document.getElementById('statMedianForce').textContent = `${median.toFixed(1)} N`;
+      document.getElementById('statRecordForce').textContent = `${allMax.toFixed(1)} N`;
+
+      drawAllHistograms();
+    }
+
+    // =====================================================================
+    // VYKRESLENÍ HLADKÉ KŘIVKY PRŮBĚHU STISKU (MONOTONNÍ SPLINE)
+    // =====================================================================
+    function traceMonotoneSpline(ctx, pts) {
+      if (!pts.length) return;
+      ctx.moveTo(pts[0].x, pts[0].y);
+      if (pts.length === 1) return;
+      if (pts.length === 2) {
+        ctx.lineTo(pts[1].x, pts[1].y);
+        return;
+      }
+
+      const n = pts.length;
+      const dx = new Array(n - 1);
+      const dy = new Array(n - 1);
+      const m = new Array(n - 1);
+
+      for (let i = 0; i < n - 1; i++) {
+        dx[i] = Math.max(0.0001, pts[i + 1].x - pts[i].x);
+        dy[i] = pts[i + 1].y - pts[i].y;
+        m[i] = dy[i] / dx[i];
+      }
+
+      const tangents = new Array(n);
+      tangents[0] = m[0];
+      tangents[n - 1] = m[n - 2];
+
+      for (let i = 1; i < n - 1; i++) {
+        if (m[i - 1] * m[i] <= 0) {
+          tangents[i] = 0;
+        } else {
+          const w1 = 2 * dx[i] + dx[i - 1];
+          const w2 = dx[i] + 2 * dx[i - 1];
+          tangents[i] = (w1 + w2) / (w1 / m[i - 1] + w2 / m[i]);
+        }
+      }
+
+      for (let i = 0; i < n - 1; i++) {
+        const h = dx[i];
+        const cp1x = pts[i].x + h / 3;
+        const cp1y = pts[i].y + (tangents[i] * h) / 3;
+        const cp2x = pts[i + 1].x - h / 3;
+        const cp2y = pts[i + 1].y - (tangents[i + 1] * h) / 3;
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, pts[i + 1].x, pts[i + 1].y);
+      }
+    }
+
+    function drawGripCurve(canvasId, samples, peakOverride, durationSec) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const pad = { top: 20, right: 16, bottom: 26, left: 44 };
+      const plotW = Math.max(10, w - pad.left - pad.right);
+      const plotH = Math.max(10, h - pad.top - pad.bottom);
+
+      ctx.clearRect(0, 0, w, h);
+
+      const maxSampleF = Math.max(Number(peakOverride) || 0, samples.reduce((m, s) => Math.max(m, s.f), 0));
+      const yMax = Math.max(100, Math.ceil((maxSampleF * 1.18) / 50) * 50);
+      const xMax = Math.max(0.5, durationSec);
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 10.5px system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+
+      const ySteps = 4;
+      for (let i = 0; i <= ySteps; i++) {
+        const val = (yMax / ySteps) * i;
+        const y = pad.top + plotH - (i / ySteps) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+        ctx.fillText(`${Math.round(val)} N`, pad.left - 6, y);
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const xTicks = 5;
+      for (let i = 0; i <= xTicks; i++) {
+        const s = (xMax / xTicks) * i;
+        const x = pad.left + (i / xTicks) * plotW;
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top);
+        ctx.lineTo(x, pad.top + plotH);
+        ctx.stroke();
+        ctx.fillText(`${s.toFixed(1).replace(/\.0$/, '')} s`, x, pad.top + plotH + 6);
+      }
+
+      const screenPts = samples.map(pt => ({
+        x: pad.left + Math.min(1, Math.max(0, pt.t / xMax)) * plotW,
+        y: pad.top + plotH - (Math.max(0, pt.f) / yMax) * plotH
+      }));
+
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      grad.addColorStop(0, 'rgba(37, 99, 235, 0.28)');
+      grad.addColorStop(1, 'rgba(37, 99, 235, 0.02)');
+
+      ctx.beginPath();
+      traceMonotoneSpline(ctx, screenPts);
+      ctx.lineTo(screenPts[screenPts.length - 1].x, pad.top + plotH);
+      ctx.lineTo(screenPts[0].x, pad.top + plotH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      traceMonotoneSpline(ctx, screenPts);
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      let peakPt = samples[0];
+      for (const pt of samples) {
+        if (pt.f > peakPt.f) peakPt = pt;
+      }
+      const peakVal = Math.max(Number(peakOverride) || 0, peakPt.f);
+      const px = pad.left + Math.min(1, peakPt.t / xMax) * plotW;
+      const py = pad.top + plotH - (peakVal / yMax) * plotH;
+
+      ctx.beginPath();
+      ctx.arc(px, py, 10, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#dc2626';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const labelText = `MAX: ${peakVal.toFixed(1)} N`;
+      ctx.font = '800 11.5px system-ui, sans-serif';
+      const textW = ctx.measureText(labelText).width;
+      const boxW = textW + 14;
+      const boxH = 22;
+      const placeLeft = px > pad.left + plotW - boxW - 8;
+      const boxX = placeLeft
+        ? Math.max(pad.left + 2, px - boxW - 8)
+        : Math.min(pad.left + plotW - boxW - 2, px + 8);
+      const boxY = Math.max(pad.top + 2, py - boxH - 6);
+
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, boxH, 6);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(labelText, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+    }
+
+    // =====================================================================
+    // VYKRESLENÍ HISTOGRAMŮ S GAUSSOVOU KŘIVKOU A PULZUJÍCÍ POZICÍ ÚČASTNÍKA
+    // =====================================================================
+    function renderHistogram(canvasId, subset, allRecords, barColor, highlightValue) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { top: 10, right: 8, bottom: 20, left: 8 };
+      const plotW = Math.max(10, w - pad.left - pad.right);
+      const plotH = Math.max(10, h - pad.top - pad.bottom);
+
+      const binSize = HIST_BIN_WIDTH;
+      const globalMax = Math.max(400, ...allRecords.map(r => r.force), highlightValue || 0);
+      const maxScale = Math.max(binSize * 4, Math.ceil(globalMax / binSize) * binSize);
+      const binsCount = Math.max(1, Math.round(maxScale / binSize));
+      const bins = new Array(binsCount).fill(0);
+
+      for (const r of subset) {
+        let idx = Math.floor(r.force / binSize);
+        if (idx >= binsCount) idx = binsCount - 1;
+        if (idx < 0) idx = 0;
+        bins[idx]++;
+      }
+
+      const maxBin = Math.max(1, ...bins);
+      const barW = plotW / binsCount;
+
+      for (let i = 0; i < binsCount; i++) {
+        const barH = (bins[i] / maxBin) * plotH;
+        const x = pad.left + i * barW + 1.5;
+        const y = pad.top + plotH - barH;
+        ctx.fillStyle = barColor;
+        ctx.globalAlpha = 0.72;
+        ctx.fillRect(x, y, Math.max(2, barW - 3), barH);
+      }
+      ctx.globalAlpha = 1;
+
+      if (subset.length >= 2) {
+        const mean = subset.reduce((s, r) => s + r.force, 0) / subset.length;
+        const variance = subset.reduce((s, r) => s + Math.pow(r.force - mean, 2), 0) / subset.length;
+        const stdDev = Math.max(binSize * 0.6, Math.sqrt(variance));
+
+        const peakPdf = 1 / (stdDev * Math.sqrt(2 * Math.PI));
+        const expectedMaxCount = subset.length * binSize * peakPdf;
+        const curveMaxRef = Math.max(maxBin, expectedMaxCount);
+
+        ctx.beginPath();
+        const steps = 60;
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const xVal = frac * maxScale;
+          const z = (xVal - mean) / stdDev;
+          const pdf = Math.exp(-0.5 * z * z) / (stdDev * Math.sqrt(2 * Math.PI));
+          const estCount = subset.length * binSize * pdf;
+
+          const cx = pad.left + frac * plotW;
+          const cy = pad.top + plotH - Math.min(1, estCount / curveMaxRef) * plotH;
+          if (i === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        }
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 10px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('0 N', pad.left, h - 5);
+      ctx.textAlign = 'center';
+      ctx.fillText(`${Math.round(maxScale / 2)} N`, pad.left + plotW / 2, h - 5);
+      ctx.textAlign = 'right';
+      ctx.fillText(`${maxScale} N`, pad.left + plotW, h - 5);
+
+      if (typeof highlightValue === 'number' && !Number.isNaN(highlightValue)) {
+        const hx = pad.left + Math.min(1, Math.max(0, highlightValue / maxScale)) * plotW;
+
+        ctx.save();
+        ctx.globalAlpha = pulseAlpha;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(hx, pad.top);
+        ctx.lineTo(hx, pad.top + plotH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(hx, pad.top + 5, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawAllHistograms() {
+      if (!currentPayload || !currentTargetRecord) return;
+      const all = currentPayload.records || [];
+      const selectedCat = document.getElementById('histCategorySelect').value;
+      const base = selectedCat === 'ALL' ? all : all.filter(r => r.category === selectedCat);
+      const men = base.filter(r => r.gender === 'M');
+      const women = base.filter(r => r.gender === 'F');
+
+      document.getElementById('histCountAll').textContent = `${base.length} měření`;
+      document.getElementById('histCountM').textContent = `${men.length} měření`;
+      document.getElementById('histCountF').textContent = `${women.length} měření`;
+
+      const val = currentTargetRecord.force;
+      renderHistogram('histCanvasAll', base, all, '#64748b', val);
+      renderHistogram('histCanvasM', men, all, '#2563eb', val);
+      renderHistogram('histCanvasF', women, all, '#dc2626', val);
+    }
+
+    function animatePulse() {
+      pulseAlpha = 0.6 + 0.4 * Math.sin(performance.now() / 220);
+      if (currentPayload && currentTargetRecord && !document.getElementById('resultsDashboard').classList.contains('hidden')) {
+        drawAllHistograms();
+      }
+      requestAnimationFrame(animatePulse);
+    }
+
+    async function loadAndDisplayId(idCode) {
+      const cleanId = String(idCode || '').trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+      if (!cleanId) {
+        document.getElementById('lookupCard').classList.remove('hidden');
+        document.getElementById('resultsDashboard').classList.add('hidden');
+        hideStatus();
+        return;
+      }
+
+      document.getElementById('idInput').value = cleanId;
+      setQueryIdInUrl(cleanId);
+      showStatus(`Hledám výsledek pro kód ${cleanId}...`, 'Načítám statistiky z laboratoře fyziky.');
+
+      try {
+        const payload = await fetchResultData(cleanId);
+        if (!payload.target) {
+          document.getElementById('lookupCard').classList.remove('hidden');
+          showStatus(
+            `Kód „${cleanId}“ nebyl nalezen`,
+            'Zkontrolujte prosím čtyřmístný kód uprostřed QR kódu na svém certifikátu, nebo zkuste stránku obnovit později večer.'
+          );
+          return;
+        }
+        renderResults(payload);
+      } catch (err) {
+        document.getElementById('lookupCard').classList.remove('hidden');
+        showStatus(
+          'Výsledky zatím nejsou dostupné',
+          'Data z měření ještě nebyla nahrána na server. Zkuste to prosím znovu později večer.'
+        );
+      }
+    }
+
+    document.getElementById('lookupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('idInput').value;
+      loadAndDisplayId(val);
+    });
+
+    document.getElementById('btnSwitchId').addEventListener('click', () => {
+      const card = document.getElementById('lookupCard');
+      card.classList.toggle('hidden');
+      if (!card.classList.contains('hidden')) {
+        document.getElementById('idInput').focus();
+        document.getElementById('idInput').select();
+      }
+    });
+
+    document.getElementById('histCategorySelect').addEventListener('change', drawAllHistograms);
+
+    window.addEventListener('resize', () => {
+      if (currentTargetRecord && Array.isArray(currentTargetRecord.samples) && currentTargetRecord.samples.length >= 2) {
+        const dur = Math.max(0.5, currentTargetRecord.samples[currentTargetRecord.samples.length - 1].t);
+        drawGripCurve('gripCurveCanvas', currentTargetRecord.samples, currentTargetRecord.force, dur);
+      }
+      drawAllHistograms();
+    });
+
+    // Spuštění aplikace podle parametru ?set=XXXX v URL
+    const initialId = getQueryId();
+    if (initialId) {
+      loadAndDisplayId(initialId);
+    } else {
+      document.getElementById('idInput').focus();
+    }
+
+    requestAnimationFrame(animatePulse);
+  })();
+  </script>
+</body>
+</html>
