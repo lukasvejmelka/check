@@ -64,29 +64,31 @@
 
     .school-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    .school-brand {
+    .school-top-row {
+      width: 100%;
       display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
 
+    /* Logo školy má poměr stran 216 : 112 */
     .school-logo-box {
-      width: 54px;
-      height: 54px;
+      width: 132px;
+      aspect-ratio: 216 / 112;
       border-radius: 13px;
       background: #ffffff;
-      padding: 5px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       flex-shrink: 0;
     }
 
@@ -96,18 +98,23 @@
       object-fit: contain;
     }
 
+    .school-brand-text {
+      width: 100%;
+    }
+
     .school-brand-text h1 {
-      font-size: 19px;
+      font-size: 23px;
       font-weight: 900;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       line-height: 1.15;
     }
 
     .school-brand-text span {
       display: block;
-      font-size: 12px;
-      opacity: 0.9;
-      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-top: 3px;
     }
 
     .school-web-btn {
@@ -124,6 +131,7 @@
       border-radius: 999px;
       white-space: nowrap;
       transition: background 0.15s;
+      flex-shrink: 0;
     }
 
     .school-web-btn:hover {
@@ -178,6 +186,46 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    /* KARTA ČEKÁNÍ NA VÝSLEDKY (REŽIM CEKANI) */
+    .waiting-card {
+      background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
+      border: 2px solid #fcd34d;
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    .waiting-icon {
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .waiting-card h2 {
+      font-size: 20px;
+      font-weight: 900;
+      color: #78350f;
+      margin-bottom: 8px;
+    }
+
+    .waiting-card p {
+      font-size: 14.5px;
+      color: var(--text-main);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .waiting-id-note {
+      display: inline-block;
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
     }
 
     /* VYHLEDÁVAČ ID (PRO PŘÍPAD OTEVŘENÍ BEZ PARAMETRU V URL) */
@@ -688,6 +736,23 @@
     }
 
     @media (min-width: 600px) {
+      .school-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .school-top-row {
+        width: auto;
+      }
+      .school-logo-box {
+        width: 164px;
+      }
+      .school-brand-text {
+        flex: 1;
+      }
+      .school-brand-text h1 {
+        font-size: 26px;
+      }
       .ranks-grid {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -706,23 +771,23 @@
   <header class="top-banner">
     <div class="top-banner-inner">
       <div class="school-bar">
-        <div class="school-brand">
+        <div class="school-top-row">
           <div class="school-logo-box">
             <img src="logo.png" alt="Logo GOB a SOŠ Telč" onerror="this.style.display='none'; document.getElementById('fallbackShield').style.display='block';" />
-            <svg id="fallbackShield" style="display:none;" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="fallbackShield" style="display:none;" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
               <path d="M9 12l2 2 4-4"/>
             </svg>
           </div>
-          <div class="school-brand-text">
-            <h1>Telčský silák</h1>
-            <span>Den otevřených dveří • GOB a SOŠ Telč</span>
-          </div>
+          <a href="https://www.gstelc.cz" target="_blank" rel="noopener noreferrer" class="school-web-btn">
+            🌐 www.gstelc.cz
+          </a>
         </div>
 
-        <a href="https://www.gstelc.cz" target="_blank" rel="noopener noreferrer" class="school-web-btn">
-          🌐 www.gstelc.cz
-        </a>
+        <div class="school-brand-text">
+          <h1>Telčský silák</h1>
+          <span>Den otevřených dveří • GOB a SOŠ Telč • 3. 12. 2026</span>
+        </div>
       </div>
 
       <div class="welcome-pill">
@@ -733,6 +798,17 @@
   </header>
 
   <main class="container">
+    <!-- KARTA REŽIMU ČEKÁNÍ NA VÝSLEDKY (ZOBRAZÍ SE, KDYŽ JE APP_MODE = 'cekani') -->
+    <section class="card waiting-card hidden" id="waitingCard">
+      <div class="waiting-icon">⏳</div>
+      <h2>Čeká se na výsledky, budou nejpozději v 19h</h2>
+      <p>
+        Měření na Dni otevřených dveří stále probíhá a data z laboratoře fyziky se zpracovávají.
+        Vraťte se prosím na tento odkaz večer – kompletní statistiky a porovnání zde budou zveřejněny <strong>nejpozději v 19:00</strong>.
+      </p>
+      <div class="waiting-id-note hidden" id="waitingIdBadge"></div>
+    </section>
+
     <!-- KARTA PRO ZADÁNÍ NEBO ZMĚNU ID KÓDU -->
     <section class="card lookup-card" id="lookupCard">
       <div class="card-head" style="margin-bottom:4px;">
@@ -1013,6 +1089,14 @@
   <script>
   (() => {
     'use strict';
+
+    // =========================================================================
+    // NASTAVENÍ REŽIMU APLIKACE (ZMĚŇTE PODLE POTŘEBY):
+    //   'cekani' -> zobrazí hlášku „Čeká se na výsledky, budou nejpozději v 19h“
+    //               (na hlavní stránce i na odkazech s konkrétním ?set=ID)
+    //   'provoz' -> normální ostrý provoz (vyhledávání i zobrazování výsledků)
+    // =========================================================================
+    const APP_MODE = 'cekani';
 
     const MOTIVATIONAL_SLOGANS = [
       "Prostě silák!", "Má sílu lámat kolejnice!", "Nepotřebuje flexu!",
@@ -1651,6 +1735,8 @@
     }
 
     async function loadAndDisplayId(idCode) {
+      if (APP_MODE === 'cekani') return;
+
       const cleanId = String(idCode || '').trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
       if (!cleanId) {
         document.getElementById('lookupCard').classList.remove('hidden');
@@ -1708,15 +1794,30 @@
       drawAllHistograms();
     });
 
-    // Spuštění aplikace podle parametru ?set=XXXX v URL
+    // Spuštění aplikace podle zvoleného režimu (APP_MODE) a parametru ?set=XXXX v URL
     const initialId = getQueryId();
-    if (initialId) {
-      loadAndDisplayId(initialId);
-    } else {
-      document.getElementById('idInput').focus();
-    }
 
-    requestAnimationFrame(animatePulse);
+    if (APP_MODE === 'cekani') {
+      document.getElementById('lookupCard').classList.add('hidden');
+      document.getElementById('resultsDashboard').classList.add('hidden');
+      hideStatus();
+
+      const waitingCard = document.getElementById('waitingCard');
+      waitingCard.classList.remove('hidden');
+
+      if (initialId) {
+        const idBadge = document.getElementById('waitingIdBadge');
+        idBadge.textContent = `Váš kód z certifikátu: ${initialId}`;
+        idBadge.classList.remove('hidden');
+      }
+    } else {
+      if (initialId) {
+        loadAndDisplayId(initialId);
+      } else {
+        document.getElementById('idInput').focus();
+      }
+      requestAnimationFrame(animatePulse);
+    }
   })();
   </script>
 </body>
